@@ -1,0 +1,12 @@
+meu_projeto/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+│
+├── static/
+│   └── css/
+│       └── style.css
+│
+└── templates/
+    └── index.html

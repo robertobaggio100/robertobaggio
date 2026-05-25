@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas - Sistemas Web</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📋 Gerenciador de Tarefas</h1>
+            <p>Sistemas Web — Aplicação Integrada (Flask + HTML5 + CSS3)</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <h2>Nova Tarefa</h2>
+            <form action="{{ url_for('adicionar') }}" method="POST">
+                <div class="form-group">
+                    <label for="titulo">O que precisa ser feito?</label>
+                    <input type="text" id="titulo" name="titulo" placeholder="Ex: Estudar HTML e CSS" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="Estudos">Estudos</option>
+                        <option value="Trabalho">Trabalho</option>
+                        <option value="Pessoal">Pessoal</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">Adicionar Tarefa</button>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <h2>Minhas Tarefas</h2>
+            {% if tarefas %}
+                <ul class="task-list">
+                    {% for tarefa in tarefas %}
+                        <li class="task-item {% if tarefa.status == 'Concluído' %}completed{% endif %}">
+                            <div class="task-info">
+                                <span class="badge">{{ tarefa.categoria }}</span>
+                                <span class="task-title">{{ tarefa.titulo }}</span>
+                            </div>
+                            <div class="task-actions">
+                                <a href="{{ url_for('alternar', tarefa_id=tarefa.id) }}" class="btn-status">
+                                    {% if tarefa.status == 'Pendente' %}✔️ Concluir{% else %}🔄 Refazer{% endif %}
+                                </a>
+                                <a href="{{ url_for('excluir', tarefa_id=tarefa.id) }}" class="btn-delete">❌ Excluir</a>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-list">Nenhuma tarefa cadastrada. Aproveite o seu tempo livre!</p>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Desenvolvido para a disciplina de Sistemas Web.</p>
+    </footer>
+</body>
+</html>
